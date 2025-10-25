@@ -1,0 +1,40 @@
+{
+  "title": "OpenARM DualArm World Nearest (Aggregated Classes)",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Class Min Distance (m) by arm/class",
+      "targets": [
+        {
+          "expr": "pandyarm_moveit_world_class_min_distance_m"
+        }
+      ],
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Top-N Distances (m) by arm/class/rank",
+      "targets": [
+        {
+          "expr": "pandyarm_moveit_world_class_top_distance_m"
+        }
+      ],
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 10
+      }
+    }
+  ],
+  "schemaVersion": 36,
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  }
+}

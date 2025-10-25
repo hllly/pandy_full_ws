@@ -1,0 +1,33 @@
+# Author: hll <1757853547@qq.com>
+# 描述关注人员距离与规划器健康状况的 Prometheus 告警。
+groups:
+- name: pandyarm-safety
+  rules:
+  - alert: HumanTooClose
+    expr: min_over_time(pandyarm_moveit_world_class_min_distance_m{class="human"}[5s]) < 0.6
+    for: 2s
+    labels: {severity: critical}
+    annotations:
+      summary: "Human too close to robot"
+      description: "Nearest human within 0.6m for >2s on {{ $labels.arm }} arm. Value={{ $value }} m"
+  - alert: CollisionImminent
+    expr: min_over_time(pandyarm_moveit_world_min_distance{arm=~".+"}[3s]) <= 0
+    for: 1s
+    labels: {severity: critical}
+    annotations:
+      summary: "Collision detected/imminent"
+      description: "Min distance <= 0 on {{ $labels.arm }}"
+  - alert: HighServoSaturation
+    expr: avg_over_time(pandyarm_moveit_servo_saturation_pct{arm=~".+"}[10s]) > 50
+    for: 10s
+    labels: {severity: warning}
+    annotations:
+      summary: "Servo commands frequently clipped"
+      description: "Average saturation > 50% for 10s on {{ $labels.arm }}"
+  - alert: PlannerFailing
+    expr: avg_over_time(pandyarm_moveit_planning_success{arm=~".+"}[1m]) < 0.5
+    for: 1m
+    labels: {severity: warning}
+    annotations:
+      summary: "Planner success rate low"
+      description: "Planning success < 50% in the last minute on {{ $labels.arm }}"

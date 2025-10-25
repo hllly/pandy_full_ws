@@ -1,0 +1,19 @@
+# Author: hll <1757853547@qq.com>
+type_key_to_class:
+  human: human
+  person: human
+  worker: human
+  table: table
+  desk: table
+  robot: robot
+  bin: bin
+  tray: bin
+  conveyor: conveyor
+  pallet: pallet
+  box: box
+  carton: box
+  shelf: shelf
+  rack: shelf
+  wall: wall
+  pillar: wall
+  obstacle: other

@@ -1,0 +1,17 @@
+# Author: hll <1757853547@qq.com>
+display_traj_topic: "/display_planned_path"
+planning_scene_topic: "/planning_scene"
+robot_description_param: "/robot_description"
+group_name: "arm"
+label_nearest: true
+reference_frame: "tool0"
+world_frame: "world"
+class_mapping_file: ""   # 可填写 class_mapping.yaml 的绝对路径
+publish:
+  world_collision_ratio: "moveit/metrics/world_collision_ratio"
+  world_min_distance: "moveit/metrics/world_min_distance"
+  world_checked_waypoints: "moveit/metrics/world_checked_waypoints"
+  world_colliding_waypoints: "moveit/metrics/world_colliding_waypoints"
+  world_nearest_distance_m: "moveit/metrics/world_nearest_distance_m"
+  world_nearest_id: "moveit/metrics/world_nearest_id"
+  world_nearest_class: "moveit/metrics/world_nearest_class"

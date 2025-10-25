@@ -1,0 +1,9 @@
+# Author: hll <1757853547@qq.com>
+left_ns: "/left"
+right_ns: "/right"
+prometheus_port: 9118
+top_n: 3
+class_whitelist: ["human","table","robot","bin","conveyor","pallet","box","shelf","wall","other"]
+topics:
+  nearest_distance: "moveit/metrics/world_nearest_distance_m"
+  nearest_class: "moveit/metrics/world_nearest_class"

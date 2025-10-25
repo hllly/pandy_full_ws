@@ -1,0 +1,29 @@
+# Author: hll <1757853547@qq.com>
+# 配置安全指令对应的控制器切换方案。
+controllers:
+  stop_on_soft: ["joint_trajectory_controller"]
+  stop_on_estop: ["joint_trajectory_controller","cartesian_servo_controller"]
+  start_hold: ["hold_position_controller"]
+  strictness: 2
+  timeout_s: 1.0
+
+# 定义撤离执行器需要的速度话题与时长。
+servo:
+  left_twist_topic: "/left/servo_node/delta_twist_cmds"
+  right_twist_topic: "/right/servo_node/delta_twist_cmds"
+  publish_rate_hz: 50.0
+  retreat_duration_s: 2.0
+
+# 可选的 CANopen SDO 写入配置，用于安全停机。
+canopen:
+  enable: false
+  nodes: [1,2,3,4,5,6]
+  service_ns_prefix: "/device"
+  estop:
+    index: 0x6050
+    subindex: 0x00
+    value_u32: 1
+  soft_stop:
+    index: 0x6050
+    subindex: 0x00
+    value_u32: 2

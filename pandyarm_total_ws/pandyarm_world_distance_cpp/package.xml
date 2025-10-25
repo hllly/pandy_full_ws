@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- Author: hll <1757853547@qq.com> -->
+<package format="3">
+  <name>pandyarm_world_distance_cpp</name>
+  <version>0.3.0</version>
+  <description>Compute world distances + nearest obstacle id/class. Supports YAML class mapping via yaml-cpp.</description>
+  <maintainer email="you@example.com">You</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>moveit_core</depend>
+  <depend>moveit_ros_planning</depend>
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>moveit_msgs</depend>
+  <depend>yaml-cpp</depend>
+</package>

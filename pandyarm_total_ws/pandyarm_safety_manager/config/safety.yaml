@@ -1,0 +1,14 @@
+# Author: hll <1757853547@qq.com>
+thresholds:
+  human_min_m: 0.6
+  world_min_m: 0.10
+  ttc_s: 1.0
+  occlusion_pct: 60.0
+actions:
+  retreat_twist: [0.0, 0.0, -0.05, 0.0, 0.0, 0.0]
+topics:
+  world_nearest_class: "moveit/metrics/world_nearest_class"
+  world_nearest_distance_m: "moveit/metrics/world_nearest_distance_m"
+  world_min_distance: "moveit/metrics/world_min_distance"
+  ttc_s: "safety/ttc_s"
+  occlusion_pct: "safety/occlusion_pct"

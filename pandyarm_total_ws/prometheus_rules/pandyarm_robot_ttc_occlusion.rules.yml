@@ -1,0 +1,19 @@
+# Author: hll <1757853547@qq.com>
+
+groups:
+- name: pandyarm-safety-fusion
+  rules:
+  - alert: TTCTooLow
+    expr: min_over_time(safety_ttc_s[5s]) < 1.0
+    for: 2s
+    labels: {severity: warning}
+    annotations:
+      summary: "Time-to-Collision low"
+      description: "TTC < 1.0s"
+  - alert: OcclusionHigh
+    expr: avg_over_time(safety_occlusion_pct[10s]) > 70
+    for: 5s
+    labels: {severity: warning}
+    annotations:
+      summary: "Camera occlusion high"
+      description: "Occlusion > 70% in ROI"

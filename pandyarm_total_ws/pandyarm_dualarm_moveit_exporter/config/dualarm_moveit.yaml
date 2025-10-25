@@ -1,0 +1,33 @@
+# Author: hll <1757853547@qq.com>
+# 默认的命名空间、指标话题以及导出端口。
+{
+  "left_ns": "/left",
+  "right_ns": "/right",
+  "prometheus": {
+    "port": 9117
+  },
+  "topics": {
+    "planning_time_ms": "moveit/metrics/planning_time_ms",
+    "planning_success": "moveit/metrics/planning_success",
+    "trajectory_length": "moveit/metrics/trajectory_length",
+    "trajectory_smoothness": "moveit/metrics/trajectory_smoothness",
+    "servo_rate_hz": "moveit/metrics/servo_rate_hz",
+    "servo_saturation_pct": "moveit/metrics/servo_saturation_pct",
+    "collision_ratio": "moveit/metrics/collision_ratio",
+    "min_distance": "moveit/metrics/min_distance",
+    "checked_waypoints": "moveit/metrics/checked_waypoints",
+    "colliding_waypoints": "moveit/metrics/colliding_waypoints",
+    "world_collision_ratio": "moveit/metrics/world_collision_ratio",
+    "world_min_distance": "moveit/metrics/world_min_distance",
+    "world_checked_waypoints": "moveit/metrics/world_checked_waypoints",
+    "world_colliding_waypoints": "moveit/metrics/world_colliding_waypoints",
+    "world_nearest_distance_m": "moveit/metrics/world_nearest_distance_m",
+    "world_nearest_id": "moveit/metrics/world_nearest_id",
+    "world_nearest_class": "moveit/metrics/world_nearest_class",
+    "planner_sampling_efficiency_pct": "moveit/metrics/planner/sampling_efficiency_pct",
+    "planner_collision_checks": "moveit/metrics/planner/collision_checks",
+    "planner_states_evaluated": "moveit/metrics/planner/states_evaluated",
+    "planner_expansions": "moveit/metrics/planner/expansions",
+    "planner_path_cost": "moveit/metrics/planner/path_cost"
+  }
+}
